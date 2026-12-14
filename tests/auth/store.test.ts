@@ -453,7 +453,7 @@ describe('AuthStore', () => {
 
   describe('File Watcher Management', () => {
     it('should handle file watcher lifecycle', async () => {
-      const mockWatcher = { close: jest.fn() };
+      const mockWatcher = { close: jest.fn(), unref: jest.fn() };
 
       mockFs.existsSync.mockReturnValue(true);
       mockFs.watch.mockReturnValue(mockWatcher as any);
@@ -463,6 +463,7 @@ describe('AuthStore', () => {
 
       // Should set up file watcher
       expect(mockFs.watch).toHaveBeenCalled();
+      expect(mockWatcher.unref).toHaveBeenCalled();
 
       // Should close watcher on destroy
       newAuthStore.destroy();
