@@ -51,6 +51,8 @@ export class AuthStore implements OAuthRegisteredClientsStore {
         this.fileWatcher = fs.watch(storageManager.storageFile, () => {
           this.handleFileChange();
         });
+        // Allow the stdio server to exit when the client disconnects.
+        this.fileWatcher.unref();
       }
     } catch (error) {
       logger.error(`[AuthStore] Failed to setup file watcher: ${error}`);
